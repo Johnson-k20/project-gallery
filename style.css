@@ -1,0 +1,227 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI,sans-serif;
+}
+
+body{
+    background:#f2f5fa;
+    color:#222;
+    transition:.4s;
+    overflow-x:hidden;
+}
+
+body.dark{
+    background:#0f172a;
+    color:white;
+}
+
+/* Background */
+
+.bg{
+    position:fixed;
+    width:100%;
+    height:100%;
+    z-index:-1;
+    overflow:hidden;
+}
+
+.circle{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(90px);
+    opacity:.45;
+    animation:float 15s infinite alternate;
+}
+
+.c1{
+    width:320px;
+    height:320px;
+    background:#6d5dfc;
+    top:-80px;
+    left:-100px;
+}
+
+.c2{
+    width:260px;
+    height:260px;
+    background:#22c55e;
+    bottom:-80px;
+    right:-80px;
+}
+
+@keyframes float{
+
+to{
+
+transform:translate(80px,60px);
+
+}
+
+}
+
+/* Navbar */
+
+nav{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:25px 8%;
+
+}
+
+.logo{
+
+font-size:1.8rem;
+font-weight:bold;
+
+}
+
+.toggle{
+
+padding:10px 18px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+background:#111827;
+color:white;
+transition:.3s;
+
+}
+
+.toggle:hover{
+
+transform:scale(1.05);
+
+}
+
+body.dark .toggle{
+
+background:white;
+color:#111827;
+
+}
+
+/* Gallery */
+
+.gallery{
+
+padding:40px 8%;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:35px;
+
+}
+
+/* Cards */
+
+.card{
+
+background:rgba(255,255,255,.55);
+backdrop-filter:blur(20px);
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 15px 40px rgba(0,0,0,.12);
+
+opacity:0;
+transform:translateY(50px);
+
+animation:fadeUp .8s forwards;
+transition:.35s;
+
+}
+
+.card:nth-child(2){
+
+animation-delay:.3s;
+
+}
+
+.card:nth-child(3){
+
+animation-delay:.6s;
+
+}
+
+body.dark .card{
+
+background:rgba(30,41,59,.75);
+
+}
+
+.card:hover{
+
+transform:translateY(-12px) scale(1.03);
+
+box-shadow:0 25px 55px rgba(0,0,0,.25);
+
+}
+
+.card img{
+
+width:100%;
+height:220px;
+object-fit:cover;
+
+}
+
+.content{
+
+padding:24px;
+
+}
+
+.content h2{
+
+margin-bottom:10px;
+
+}
+
+.content p{
+
+line-height:1.6;
+margin-bottom:18px;
+opacity:.8;
+
+}
+
+.price{
+
+font-size:1.4rem;
+font-weight:bold;
+margin-bottom:18px;
+
+}
+
+.buy{
+
+width:100%;
+padding:14px;
+border:none;
+border-radius:40px;
+cursor:pointer;
+background:linear-gradient(135deg,#4f46e5,#8b5cf6);
+color:white;
+font-size:15px;
+transition:.3s;
+
+}
+
+.buy:hover{
+
+transform:scale(1.05);
+
+}
+
+@keyframes fadeUp{
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
